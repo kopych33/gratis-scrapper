@@ -1,0 +1,10 @@
+{
+  "name": "gratis-scrapper",
+  "version": "0.1.0",
+  "description": "Sends new free Marktplaats listings (all categories, 12 km around 1335GE) to Telegram",
+  "main": "src/main.js",
+  "engines": { "node": ">=20.12" },
+  "scripts": {
+    "task": "node src/main.js"
+  }
+}

@@ -1,0 +1,28 @@
+name: Run Task
+on:
+  # Main trigger: cron-job.org calls the GitHub API every 10 min (GitHub's own cron runs late or not at all)
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *" # backup only, in case the external timer stops
+
+concurrency: scraper
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # commit db.json
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node src/main.js
+        env:
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+          BOT_API: ${{ secrets.BOT_API }}
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Update db.json
+          file_pattern: db.json
