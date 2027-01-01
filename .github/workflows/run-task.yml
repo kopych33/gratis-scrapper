@@ -22,7 +22,13 @@ jobs:
         env:
           CHAT_ID: ${{ secrets.CHAT_ID }}
           BOT_API: ${{ secrets.BOT_API }}
+      - run: node src/bikes.js # free bikes within 25 km, own bot and chat
+        if: ${{ !cancelled() }} # also when the step above failed
+        env:
+          BIKES_CHAT_ID: ${{ secrets.BIKES_CHAT_ID }}
+          BIKES_BOT_API: ${{ secrets.BIKES_BOT_API }}
       - uses: stefanzweifel/git-auto-commit-action@v5
+        if: ${{ !cancelled() }} # save what was sent, so it isn't sent twice
         with:
           commit_message: Update db.json
-          file_pattern: db.json
+          file_pattern: db.json db-bikes.json
